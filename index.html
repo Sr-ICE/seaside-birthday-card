@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Happy Birthday</title>
+<meta name="theme-color" content="#16293a" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Shippori+Mincho:wght@400;500;600&family=Noto+Sans+JP:wght@300;400&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #f7f3ec;
+    --ink: #283139;
+    --muted: #7c858d;
+    --gold: #b08b4f;
+    --serif-en: "Cormorant Garamond", serif;
+    --serif-jp: "Shippori Mincho", serif;
+    --sans-jp: "Noto Sans JP", sans-serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans-jp);
+    font-weight: 300;
+    line-height: 1.9;
+    letter-spacing: 0.04em;
+    overflow-x: hidden;
+  }
+  .wrap { max-width: 480px; margin: 0 auto; background: var(--bg); }
+  img { display: block; }
+
+  /* ── フル写真 ── */
+  .shot { position: relative; height: 78svh; min-height: 420px; overflow: hidden; }
+  .shot > img { width: 100%; height: 100%; object-fit: cover; }
+  .cap {
+    position: absolute; left: 0; right: 0; bottom: 0;
+    padding: 64px 26px 26px;
+    color: #fff;
+    font-family: var(--serif-jp);
+    font-size: 15px;
+    letter-spacing: 0.16em;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.55));
+  }
+
+  /* ── Hero ── */
+  .hero { height: 100svh; min-height: 560px; }
+  .hero .overlay {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center; color: #fff;
+    background: linear-gradient(180deg, rgba(10,20,30,0.28) 0%, rgba(10,20,30,0.05) 38%, rgba(10,20,30,0.5) 100%);
+    padding: 0 26px;
+  }
+  .hero .eyebrow {
+    font-family: var(--serif-en);
+    letter-spacing: 0.42em; text-transform: uppercase;
+    font-size: 12px; opacity: 0.92; margin-bottom: 26px;
+  }
+  .hero h1 {
+    font-family: var(--serif-en);
+    font-weight: 500; font-size: 60px; line-height: 1.02;
+    text-shadow: 0 2px 30px rgba(0, 0, 0, 0.3);
+  }
+  .hero .to {
+    margin-top: 20px; font-family: var(--serif-jp);
+    font-size: 18px; letter-spacing: 0.2em;
+  }
+  .hero .to .name { border-bottom: 1px solid rgba(255,255,255,0.55); padding-bottom: 3px; }
+  .scroll-cue {
+    position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%);
+    color: #fff; font-family: var(--serif-en); font-size: 11px; letter-spacing: 0.3em;
+    display: flex; flex-direction: column; align-items: center; gap: 9px; opacity: 0.9;
+  }
+  .scroll-cue .bar { width: 1px; height: 34px; background: rgba(255,255,255,0.75); animation: cue 2.4s ease-in-out infinite; transform-origin: top; }
+  @keyframes cue { 0%,100% { transform: scaleY(0.3); opacity: 0.4; } 50% { transform: scaleY(1); opacity: 1; } }
+
+  /* ── テキストの休符（白） ── */
+  .note { padding: 76px 30px; text-align: center; background: var(--bg); }
+  .note h2 { font-family: var(--serif-jp); font-weight: 500; font-size: 25px; letter-spacing: 0.08em; line-height: 1.7; }
+  .note p { margin-top: 18px; font-size: 14px; color: var(--muted); letter-spacing: 0.08em; }
+  .note .en { font-family: var(--serif-en); font-size: 13px; letter-spacing: 0.4em; text-transform: uppercase; color: var(--gold); margin-bottom: 18px; }
+
+  /* ブランド名 */
+  .brand { padding: 80px 30px; text-align: center; background: var(--bg); }
+  .brand .en { font-family: var(--serif-en); font-size: 13px; letter-spacing: 0.42em; text-transform: uppercase; color: var(--gold); }
+  .brand h2 { font-family: var(--serif-en); font-weight: 500; font-size: 46px; letter-spacing: 0.04em; margin-top: 12px; }
+  .brand p { margin-top: 14px; font-family: var(--serif-jp); font-size: 14px; letter-spacing: 0.16em; color: var(--muted); }
+  .brand .line { width: 38px; height: 1px; background: var(--gold); margin: 28px auto 0; }
+
+  /* 部屋名 */
+  .room { padding: 72px 30px; text-align: center; background: #16293a; color: #f3eee6; }
+  .room .en { font-family: var(--serif-en); font-size: 12px; letter-spacing: 0.42em; text-transform: uppercase; color: #e0b277; }
+  .room h3 { font-family: var(--serif-jp); font-weight: 500; font-size: 21px; letter-spacing: 0.06em; line-height: 1.6; margin-top: 16px; }
+  .room .spec { margin-top: 22px; font-size: 12.5px; letter-spacing: 0.06em; color: #aab8c0; line-height: 2; }
+
+  /* 中央オーバーレイ（メッセージ／締め） */
+  .center .overlay {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; color: #fff; padding: 0 28px;
+    background: linear-gradient(180deg, rgba(10,18,28,0.36), rgba(10,18,28,0.52));
+  }
+  .center h2 { font-family: var(--serif-jp); font-weight: 500; font-size: 26px; letter-spacing: 0.1em; line-height: 1.7; text-shadow: 0 2px 20px rgba(0,0,0,0.35); }
+  .center .hbd { margin-top: 26px; font-family: var(--serif-en); font-size: 26px; font-weight: 500; letter-spacing: 0.08em; }
+  .center .from { margin-top: 22px; font-family: var(--serif-jp); font-size: 14px; letter-spacing: 0.18em; opacity: 0.95; }
+
+  footer { text-align: center; padding: 34px 28px 52px; background: #16293a; color: #8fa0aa; font-size: 11px; letter-spacing: 0.12em; line-height: 2.1; }
+  footer .en { font-family: var(--serif-en); letter-spacing: 0.26em; font-size: 13px; }
+
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity 1s ease, transform 1s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } .scroll-cue .bar { animation: none; } }
+  @media (min-width: 481px) { .wrap { box-shadow: 0 0 60px rgba(0,0,0,0.06); } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- Hero -->
+  <header class="shot hero">
+    <img src="images/kv.jpg" alt="" />
+    <div class="overlay">
+      <p class="eyebrow">A Birthday Invitation</p>
+      <h1>Happy<br />Birthday</h1>
+      <!-- ▼差し替え：宛名 -->
+      <p class="to"><span class="name">To You</span> へ</p>
+    </div>
+    <div class="scroll-cue"><span>SCROLL</span><span class="bar"></span></div>
+  </header>
+
+  <!-- おめでとう -->
+  <section class="note">
+    <p class="en reveal">Happy Birthday</p>
+    <h2 class="reveal">誕生日おめでとう！</h2>
+    <p class="reveal">今年の誕生日は、ここはどうかな？</p>
+  </section>
+
+  <!-- 夕景の海 -->
+  <section class="shot"><img src="images/v-island.jpg" alt="" loading="lazy" /><div class="cap">西伊豆・堂ヶ島の海</div></section>
+  <!-- 空撮 -->
+  <section class="shot"><img src="images/v-aerial.jpg" alt="" loading="lazy" /><div class="cap">駿河湾を望む、伊豆西海岸の宿</div></section>
+
+  <!-- ブランド -->
+  <section class="brand">
+    <p class="en reveal">Destination</p>
+    <h2 class="reveal">il azzurri</h2>
+    <p class="reveal">静岡・西伊豆 ／ 海に沈む夕陽の宿</p>
+    <div class="line reveal"></div>
+  </section>
+
+  <!-- 海テラス -->
+  <section class="shot"><img src="images/v-hdr1.jpg" alt="" loading="lazy" /><div class="cap">全室オーシャンフロント</div></section>
+  <!-- 客室から海 -->
+  <section class="shot"><img src="images/r-main.jpg" alt="" loading="lazy" /><div class="cap">目の前は、駿河湾</div></section>
+  <!-- 客室露天＋サウナ -->
+  <section class="shot"><img src="images/r-suite.jpg" alt="" loading="lazy" /><div class="cap">部屋に、温泉露天とサウナ</div></section>
+  <!-- バレルサウナ -->
+  <section class="shot"><img src="images/v-hdr3.jpg" alt="" loading="lazy" /><div class="cap">海を見る、バレルサウナ</div></section>
+  <!-- 温泉 -->
+  <section class="shot"><img src="images/v-hdr2.jpg" alt="" loading="lazy" /><div class="cap">源泉かけ流しの湯</div></section>
+  <!-- ハンモック -->
+  <section class="shot"><img src="images/r-room4.jpg" alt="" loading="lazy" /><div class="cap">何もしない時間を</div></section>
+
+  <!-- 部屋名 -->
+  <section class="room">
+    <p class="en reveal">Your Room</p>
+    <h3 class="reveal">ラグジュアリー<br />オーシャンビュー<br />サウナテラス ＋ 温泉露天付</h3>
+    <p class="spec reveal">室内 60㎡ ＋ テラス 23.9㎡<br />バレルサウナ・掛け流し露天・ハンモック × 2</p>
+  </section>
+
+  <!-- 客室 -->
+  <section class="shot"><img src="images/r-room5.jpg" alt="" loading="lazy" /><div class="cap">二人で過ごす、特別な部屋</div></section>
+  <!-- ディナー -->
+  <section class="shot"><img src="images/r-room6.jpg" alt="" loading="lazy" /><div class="cap">海を見ながら、乾杯を</div></section>
+
+  <!-- これからもよろしく（乾杯写真に中央テキスト） -->
+  <section class="shot center" style="height:72svh;">
+    <img src="images/v-sea2.jpg" alt="" loading="lazy" />
+    <div class="overlay"><h2>これからも、<br />よろしくね！</h2></div>
+  </section>
+
+  <!-- 締め（夕陽に中央テキスト） -->
+  <section class="shot center" style="height:90svh;">
+    <img src="images/v-sunset.jpg" alt="" loading="lazy" />
+    <div class="overlay">
+      <p class="hbd">Happy Birthday</p>
+      <!-- ▼差し替え：差出人 -->
+      <p class="from">From ◯◯</p>
+    </div>
+  </section>
+
+  <footer>
+    <p class="en">il azzurri</p>
+    <p>静岡県賀茂郡西伊豆町仁科2145</p>
+  </footer>
+
+</div>
+
+<script>
+  const io = new IntersectionObserver((es) => {
+    es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+  }, { threshold: 0.2, rootMargin: "0px 0px -6% 0px" });
+  document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+</script>
+</body>
+</html>
